@@ -36,7 +36,12 @@ jobs:
               PIP_ONLY_BINARY=:all: "$PYBIN" -m pip install --prefer-binary numpy
               PIP_ONLY_BINARY=:all: "$PYBIN" -m pip install --prefer-binary scipy
               PIP_ONLY_BINARY=:all: "$PYBIN" -m pip install --prefer-binary h5py
-              "$PYBIN" -m pip install -e .[full]
+              # Pillow 13 has no manylinux2014 wheel; without --only-binary pip falls back
+              # to a source build, which fails here (no libjpeg headers in the image).
+              # With it pip takes the newest release that still has a manylinux2014 wheel.
+              "$PYBIN" -m pip install \
+                --only-binary=matplotlib,pillow,contourpy,kiwisolver,fonttools \
+                -e .[full]
               "$PYBIN" -m pip install nuitka==2.8 wheel
               "$PYBIN" -m nuitka \
                 --standalone --onefile \
@@ -84,7 +89,12 @@ jobs:
               PIP_ONLY_BINARY=:all: "$PYBIN" -m pip install --prefer-binary numpy
               PIP_ONLY_BINARY=:all: "$PYBIN" -m pip install --prefer-binary scipy
               PIP_ONLY_BINARY=:all: "$PYBIN" -m pip install --prefer-binary h5py
-              "$PYBIN" -m pip install -e .[full]
+              # Pillow 13 has no manylinux2014 wheel; without --only-binary pip falls back
+              # to a source build, which fails here (no libjpeg headers in the image).
+              # With it pip takes the newest release that still has a manylinux2014 wheel.
+              "$PYBIN" -m pip install \
+                --only-binary=matplotlib,pillow,contourpy,kiwisolver,fonttools \
+                -e .[full]
               "$PYBIN" -m pip install nuitka==2.8 wheel
               "$PYBIN" -m nuitka \
                 --standalone --onefile \
@@ -134,7 +144,12 @@ jobs:
               PIP_ONLY_BINARY=:all: "$PYBIN" -m pip install --prefer-binary numpy
               PIP_ONLY_BINARY=:all: "$PYBIN" -m pip install --prefer-binary scipy
               PIP_ONLY_BINARY=:all: "$PYBIN" -m pip install --prefer-binary h5py
-              "$PYBIN" -m pip install -e .[full]
+              # Pillow 13 has no manylinux2014 wheel; without --only-binary pip falls back
+              # to a source build, which fails here (no libjpeg headers in the image).
+              # With it pip takes the newest release that still has a manylinux2014 wheel.
+              "$PYBIN" -m pip install \
+                --only-binary=matplotlib,pillow,contourpy,kiwisolver,fonttools \
+                -e .[full]
               "$PYBIN" -m pip install nuitka==2.8 wheel
               "$PYBIN" -m nuitka \
                 --standalone --onefile \
