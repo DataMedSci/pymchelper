@@ -145,7 +145,12 @@ class ImageWriter:
 
             # configure logscale on Z axis
             if PlotAxis.z in self.axis_with_logscale:
-                norm = colors.LogNorm(vmin=data_raw[data_raw > 0].min(), vmax=data_raw.max())
+                positive = data_raw[(data_raw > 0) & np.isfinite(data_raw)]
+                if positive.size:
+                    norm = colors.LogNorm(vmin=positive.min(), vmax=positive.max())
+                else:
+                    logger.warning("No positive values for %s. Using a linear Z scale.", z_axis_label)
+                    norm = colors.Normalize()
             else:
                 norm = colors.Normalize(vmin=data_raw.min(), vmax=data_raw.max())
 
@@ -160,7 +165,7 @@ class ImageWriter:
 
             im = ax.pcolorfast(xspan, yspan, zdata, cmap=self.colormap, norm=norm)
             cbar = plt.colorbar(im)
-            if PlotAxis.z in self.axis_with_logscale:
+            if isinstance(norm, colors.LogNorm):
                 import matplotlib.ticker as ticker
                 cbar.set_ticks(ticker.LogLocator(subs='all', numticks=15))
             cbar.set_label(z_axis_label, rotation=270, verticalalignment='bottom')
