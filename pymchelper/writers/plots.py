@@ -144,6 +144,7 @@ class ImageWriter:
                 ax.set_yscale('symlog')
 
             # configure logscale on Z axis
+            norm: colors.Normalize
             if PlotAxis.z in self.axis_with_logscale:
                 positive = data_raw[(data_raw > 0) & np.isfinite(data_raw)]
                 if positive.size:
